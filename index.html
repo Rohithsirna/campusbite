@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusBite - College Canteen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #222;
+    }
+
+    nav {
+      background: #182848;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #ffb703;
+    }
+
+    .cart-btn {
+      background: #ffb703;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #182848, #4b6cb7);
+      color: white;
+      padding: 55px 7%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      opacity: 0.9;
+    }
+
+    .container {
+      width: 86%;
+      max-width: 1200px;
+      margin: 35px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .food-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .food-image {
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 65px;
+      background: #fff3d6;
+    }
+
+    .food-info {
+      padding: 18px;
+    }
+
+    .food-info h3 {
+      margin-bottom: 8px;
+    }
+
+    .food-info p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      color: #182848;
+      font-size: 19px;
+      font-weight: bold;
+    }
+
+    .add-btn {
+      float: right;
+      background: #182848;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: #4b6cb7;
+    }
+
+    .cart-section {
+      background: white;
+      width: 86%;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .cart-section h2 {
+      margin-bottom: 20px;
+    }
+
+    #cartItems {
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 12px 0;
+    }
+
+    .quantity button {
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: #182848;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .quantity span {
+      margin: 0 8px;
+      font-weight: bold;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 22px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .order-form {
+      width: 86%;
+      max-width: 700px;
+      margin: 30px auto 50px;
+      background: white;
+      padding: 28px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    }
+
+    .order-form h2 {
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: #4b6cb7;
+    }
+
+    .place-order {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 8px;
+      background: #182848;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .place-order:hover {
+      background: #4b6cb7;
+    }
+
+    #successMessage {
+      display: none;
+      width: 86%;
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #d9fbe5;
+      color: #126b36;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    footer {
+      background: #182848;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @media(max-width:600px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .container,
+      .cart-section,
+      .order-form,
+      #successMessage {
+        width: 92%;
+      }
+
+      nav {
+        padding: 15px 4%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Campus<span>Bite</span></div>
+  <button class="cart-btn" onclick="scrollToCart()">
+    🛒 Cart (<span id="cartCount">0</span>)
+  </button>
+</nav>
+
+<section class="hero">
+  <h1>College Canteen Pre-Order</h1>
+  <p>Order your food before reaching the canteen and skip the waiting queue!</p>
+</section>
+
+<div class="container">
+  <div class="section-title">
+    <h2>🍴 Today's Menu</h2>
+    <p>Choose your favourite food</p>
+  </div>
+
+  <div class="menu">
+    <div class="food-card">
+      <div class="food-image">🍔</div>
+      <div class="food-info">
+        <h3>Veg Burger</h3>
+        <p>Fresh vegetable burger</p>
+        <span class="price">₹50</span>
+        <button class="add-btn" onclick="addToCart('Veg Burger',50)">Add</button>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <div class="food-image">🍕</div>
+      <div class="food-info">
+        <h3>Veg Pizza</h3>
+        <p>Cheesy vegetable pizza</p>
+        <span class="price">₹80</span>
+        <button class="add-btn" onclick="addToCart('Veg Pizza',80)">Add</button>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <div class="food-image">🍜</div>
+      <div class="food-info">
+        <h3>Veg Noodles</h3>
+        <p>Hot and spicy noodles</p>
+        <span class="price">₹60</span>
+        <button class="add-btn" onclick="addToCart('Veg Noodles',60)">Add</button>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <div class="food-image">🥪</div>
+      <div class="food-info">
+        <h3>Sandwich</h3>
+        <p>Fresh grilled sandwich</p>
+        <span class="price">₹40</span>
+        <button class="add-btn" onclick="addToCart('Sandwich',40)">Add</button>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <div class="food-image">🍟</div>
+      <div class="food-info">
+        <h3>French Fries</h3>
+        <p>Crispy golden fries</p>
+        <span class="price">₹45</span>
+        <button class="add-btn" onclick="addToCart('French Fries',45)">Add</button>
+      </div>
+    </div>
+
+    <div class="food-card">
+      <div class="food-image">🥤</div>
+      <div class="food-info">
+        <h3>Cold Drink</h3>
+        <p>Chilled soft drink</p>
+        <span class="price">₹30</span>
+        <button class="add-btn" onclick="addToCart('Cold Drink',30)">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="cart-section" id="cart">
+  <h2>🛒 Your Cart</h2>
+  <div id="cartItems">
+    <p>Your cart is empty.</p>
+  </div>
+  <div class="total">
+    Total: ₹<span id="totalAmount">0</span>
+  </div>
+</section>
+
+<section class="order-form">
+  <h2>📋 Student Details</h2>
+  <form onsubmit="placeOrder(event)">
+    <div class="input-group">
+      <label>Student Name</label>
+      <input type="text" id="studentName" placeholder="Enter your name" required>
+    </div>
+
+    <div class="input-group">
+      <label>Roll Number</label>
+      <input type="text" id="rollNumber" placeholder="Enter your roll number" required>
+    </div>
+
+    <div class="input-group">
+      <label>Pickup Time</label>
+      <select id="pickupTime" required>
+        <option value="">Select pickup time</option>
+        <option>10:00 AM - 10:15 AM</option>
+        <option>10:15 AM - 10:30 AM</option>
+        <option>10:30 AM - 10:45 AM</option>
+        <option>11:00 AM - 11:15 AM</option>
+        <option>12:30 PM - 12:45 PM</option>
+        <option>1:00 PM - 1:15 PM</option>
+      </select>
+    </div>
+
+    <button class="place-order" type="submit">✅ Place Pre-Order</button>
+  </form>
+</section>
+
+<div id="successMessage">
+  <h2>🎉 Order Placed Successfully!</h2>
+  <p id="orderDetails"></p>
+  <p>Please collect your order at the selected pickup time.</p>
+</div>
+
+<footer>
+  <p>©️ 2026 CampusBite | College Canteen Pre-Order System</p>
+</footer>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    let existingItem = cart.find(item => item.name === name);
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({ name: name, price: price, quantity: 1 });
+    }
+    updateCart();
+  }
+
+  function increaseQuantity(index) {
+    cart[index].quantity++;
+    updateCart();
+  }
+
+  function decreaseQuantity(index) {
+    cart[index].quantity--;
+    if (cart[index].quantity <= 0) {
+      cart.splice(index, 1);
+    }
+    updateCart();
+  }
+
+  function updateCart() {
+    let cartItems = document.getElementById("cartItems");
+    let cartCount = document.getElementById("cartCount");
+    let totalAmount = document.getElementById("totalAmount");
+
+    cartItems.innerHTML = "";
+    let total = 0;
+    let count = 0;
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    }
+
+    cart.forEach((item, index) => {
+      let itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      count += item.quantity;
+
+      let div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <div>
+          <strong>${item.name}</strong><br>
+          ₹${item.price} × ${item.quantity}
+        </div>
+        <div class="quantity">
+          <button onclick="decreaseQuantity(${index})">−</button>
+          <span>${item.quantity}</span>
+          <button onclick="increaseQuantity(${index})">+</button>
+        </div>
+        <strong>₹${itemTotal}</strong>
+      `;
+      cartItems.appendChild(div);
+    });
+
+    cartCount.textContent = count;
+    totalAmount.textContent = total;
+  }
+
+  function scrollToCart() {
+    document.getElementById("cart").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function placeOrder(event) {
+    event.preventDefault();
+    if (cart.length === 0) {
+      alert("Please add at least one food item to the cart.");
+      return;
+    }
+
+    let name = document.getElementById("studentName").value;
+    let roll = document.getElementById("rollNumber").value;
+    let pickup = document.getElementById("pickupTime").value;
+    let total = document.getElementById("totalAmount").textContent;
+
+    document.getElementById("orderDetails").innerHTML = `
+      <br>
+      <strong>Student:</strong> ${name}<br>
+      <strong>Roll Number:</strong> ${roll}<br>
+      <strong>Pickup:</strong> ${pickup}<br>
+      <strong>Total Amount:</strong> ₹${total}
+    `;
+
+    document.getElementById("successMessage").style.display = "block";
+    document.getElementById("successMessage").scrollIntoView({ behavior: "smooth" });
+
+    cart = [];
+    updateCart();
+    event.target.reset();
+  }
+</script>
+
+</body>
+</html>
